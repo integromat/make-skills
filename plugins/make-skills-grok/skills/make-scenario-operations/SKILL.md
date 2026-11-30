@@ -64,6 +64,13 @@ is another origin) does not list the URL's origin. Fix the URL, or use a connect
 is not an IP-allowlisting problem. `…the redirect destination is not allowed by this connection` is the same
 check on a redirect target.
 
+A module failing with the vendor's own permission error (403, `ACCESS_DENIED`, "insufficient scope") needs a
+connection that holds that permission; no configuration change fixes it. The permission belongs to the
+connection, so moving the call to the app's "Make an API call" or GraphQL module, or to an HTTP module with the
+same token, fails the same way. When re-authorizing the connection still returns the same error, the vendor
+has not granted that permission to the app: name the missing permission and where the vendor lists the app's
+access, instead of re-authorizing again.
+
 ## A webhook that "isn't receiving data"
 
 - **`scenario_trigger_inspect`** first: it reports **`queued`** deliveries — requests stored and waiting because
