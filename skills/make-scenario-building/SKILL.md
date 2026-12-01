@@ -12,8 +12,10 @@ when its trigger applies.
 **Ground rules.** A 403 means the whole connection must be re-authorized with every permission — never one
 tool. A short text remark beside a result's data is context for that result: use it to move toward the
 user's goal, and tell the user when it matters. `scenario_create`/`scenario_patch` make one save each: put
-everything one change needs in one call, and read a refused write's `errors` as a free dry run. Say what you
-resolved an ambiguous value to ("the Sales channel", "next Monday") *before* the call that acts on it. Details
+everything one change needs in one call, and read a refused write's `errors` as a free dry run. A save
+replaces the scenario; the user gets an earlier one back from **Version history** in the scenario toolbar
+(pick the version, **Restore version**, save), so say that before a change that removes or replaces a module.
+Say what you resolved an ambiguous value to ("the Sales channel", "next Monday") *before* the call that acts on it. Details
 and the refusal contract: `make-scenario-reference`, when something is refused.
 
 ## Build a new scenario
