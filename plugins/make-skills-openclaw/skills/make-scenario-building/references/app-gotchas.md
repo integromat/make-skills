@@ -1,6 +1,6 @@
 ---
 name: app-gotchas
-description: High-frequency configuration mistakes on Google Sheets, Gmail, Make AI Tools, and IML dates that pass `scenario_create`/`scenario_patch` validation and only fail at run time. Check before finalizing a `config` for one of those.
+description: High-frequency configuration mistakes on Google Sheets, Gmail, Make AI Tools, HTTP auth, and IML dates that pass `scenario_create`/`scenario_patch` validation and only fail at run time or leak a credential. Check before finalizing a `config` for one of those.
 ---
 
 # Common app gotchas
@@ -37,6 +37,20 @@ Gmail (`google-email:*`) authenticates with a **different connection type** than
 `"medium"`, `"large"` — a provider model id such as `"gpt-4o-mini"` is rejected. Users without that connection
 get the same result from the provider's own app (OpenAI, Anthropic, Gemini) via `connection_create`, which
 does take provider model ids. When `module_spec` marks `model` dynamic, resolve it instead of assuming.
+
+## HTTP (`http:*`) authentication
+
+On an HTTP v4 module (its `authenticationType` offers `"apiKeyConnection"`), an API key or username/password
+goes into an HTTP **connection**: `"apiKeyConnection"` with an `http-v4-apikey` connection in `apiKeyAccount`,
+or `"basicAuthConnection"` with an `http-v4-basicauth` connection in `basicAuthAccount`. The connection sends
+the credential only to its **Allowed service origins**, so tell the user to list the API's origin
+(`https://host`) there. Never pick `"apiKey"` / `"basicAuth"`, labelled **API key (Legacy)** / **Basic auth
+(Legacy)**: they are keychain keys with no host binding, so the scenario sends the credential to whatever URL
+the module calls. The connection sends the credential, and its own fields hold the header or query parameter
+name (`Authorization`, `X-API-Key`) and any prefix (`Bearer <key>`), so never also put the key into `headers`,
+the query string or the URL: anyone who can open the scenario reads it there. Two exceptions keep a Legacy key: a module
+that already uses one (leave it unless the user asks to change it), and a request that needs a proxy or a
+client certificate, which the connections ignore (say that the key is then not bound to a host).
 
 ## Dates in IML
 
