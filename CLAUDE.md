@@ -80,7 +80,7 @@ Four scenario skills, one Functions v2 skill and one standalone Endpoints skill,
 
 ### Modifying MCP configuration
 
-Edit each plugin's MCP config under `plugins/` — Claude: `make-skills-claude/.mcp.json` (`https://mcp.make.com/claude`), Cursor: `make-skills-cursor/mcp.json` (`/cursor`), Codex: `make-skills-codex/.mcp.json` (`/openai`), Devin: `make-skills-devin/.devin-plugin/plugin.json` (`/v2`), Copilot: `make-skills-copilot/.mcp.json` (`/copilot`), Grok: `make-skills-grok/.mcp.json` (`/v2`), OpenClaw: `make-skills-openclaw/openclaw.plugin.json` (`/v2`), OpenCode: `lib/opencode.js` (`/v2`).
+Edit each plugin's MCP config under `plugins/`. Every plugin points at its own `https://mcp.make.com/<harness>-plugin` URL, which tells the server the client came through the plugin and already has the skills — Claude: `make-skills-claude/.mcp.json` (`/claude-plugin`), Cursor: `make-skills-cursor/mcp.json` (`/cursor-plugin`), Codex: `make-skills-codex/.mcp.json` (`/openai-plugin`), Devin: `make-skills-devin/.devin-plugin/plugin.json` (`/devin-plugin`), Copilot: `make-skills-copilot/.mcp.json` (`/copilot-plugin`), Grok: `make-skills-grok/.mcp.json` (`/grok-plugin`), OpenClaw: `make-skills-openclaw/openclaw.plugin.json` (`/openclaw-plugin`), OpenCode: `lib/opencode.js` (`/opencode-plugin`). URLs users configure by hand (README, `server.json`, skill references) stay on `/claude`, `/cursor`, `/openai`, `/copilot` and `/v2`.
 
 ### Branching, versioning & releasing
 

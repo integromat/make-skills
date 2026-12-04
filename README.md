@@ -92,7 +92,7 @@ The [`@makehq/skills`](https://www.npmjs.com/package/@makehq/skills) npm package
 }
 ```
 
-or install it globally with `opencode plugin add @makehq/skills`. The plugin registers the `make` MCP server (`https://mcp.make.com/v2`; run `opencode mcp auth make` or sign in on first use) and every skill. An MCP server you already named `make` is kept as configured. It uses the OpenCode 2 plugin API.
+or install it globally with `opencode plugin add @makehq/skills`. The plugin registers the `make` MCP server (`https://mcp.make.com/opencode-plugin`; run `opencode mcp auth make` or sign in on first use) and every skill. An MCP server you already named `make` is kept as configured. It uses the OpenCode 2 plugin API.
 
 The package can also be read from code. `@makehq/skills/skills.json` lists each skill with its `publish` and `mcp` flags, and each skill lives in `@makehq/skills/skills/<name>/` with its `SKILL.md`, `references/` and `examples/`:
 
