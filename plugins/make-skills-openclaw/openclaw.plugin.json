@@ -1,13 +1,13 @@
 {
   "id": "make",
   "name": "Make",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "Build, run, and debug Make automation scenarios via the official Make MCP server and skills.",
   "categories": ["integrations"],
   "skills": ["skills"],
   "mcpServers": {
     "make": {
-      "url": "https://mcp.make.com/v2",
+      "url": "https://mcp.make.com/openclaw-plugin",
       "transport": "streamable-http",
       "auth": "oauth"
     }

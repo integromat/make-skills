@@ -5,7 +5,7 @@ Build Make automations and AI Agents from Grok. Turn recurring work you spot in 
 ## What it ships
 
 - **Skills** — `make-scenario-reference`, `make-scenario-explore`, `make-scenario-building`, `make-scenario-operations`.
-- **MCP server** — Make's hosted MCP server at `https://mcp.make.com/v2`. Sign in with your Make account on first connect (OAuth); no API key needed.
+- **MCP server** — Make's hosted MCP server at `https://mcp.make.com/grok-plugin`. Sign in with your Make account on first connect (OAuth); no API key needed.
 
 No hooks, scripts or local binaries.
 

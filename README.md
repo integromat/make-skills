@@ -92,7 +92,7 @@ The [`@makehq/skills`](https://www.npmjs.com/package/@makehq/skills) npm package
 }
 ```
 
-or install it globally with `opencode plugin add @makehq/skills`. The plugin registers the `make` MCP server (`https://mcp.make.com/v2`; run `opencode mcp auth make` or sign in on first use) and every skill. An MCP server you already named `make` is kept as configured. It uses the OpenCode 2 plugin API.
+or install it globally with `opencode plugin add @makehq/skills`. The plugin registers the `make` MCP server (`https://mcp.make.com/opencode-plugin`; run `opencode mcp auth make` or sign in on first use) and every skill. An MCP server you already named `make` is kept as configured. It uses the OpenCode 2 plugin API.
 
 The package can also be read from code. `@makehq/skills/skills.json` lists each skill with its `publish` and `mcp` flags, and each skill lives in `@makehq/skills/skills/<name>/` with its `SKILL.md`, `references/` and `examples/`:
 
@@ -134,16 +134,16 @@ npx skills add integromat/make-skills
 
 Or download the zips and upload them to your agent (Claude.ai, Claude Desktop and similar take one zip per skill), or unzip them into its skills directory so each skill folder directly contains `SKILL.md`, `references/` and `examples/`:
 
-| Skill                    | Download                                                                                                  |
-| ------------------------ | --------------------------------------------------------------------------------------------------------- |
-| Bundle of all the skills | [Download](https://raw.githubusercontent.com/integromat/make-skills/main/dist/make-skills.zip)              |
-| Scenario Reference       | [Download](https://raw.githubusercontent.com/integromat/make-skills/main/dist/make-scenario-reference.zip)  |
-| Scenario Explore         | [Download](https://raw.githubusercontent.com/integromat/make-skills/main/dist/make-scenario-explore.zip)    |
-| Scenario Building        | [Download](https://raw.githubusercontent.com/integromat/make-skills/main/dist/make-scenario-building.zip)   |
-| Scenario Operations      | [Download](https://raw.githubusercontent.com/integromat/make-skills/main/dist/make-scenario-operations.zip) |
-| Make Endpoints           | [Download](https://raw.githubusercontent.com/integromat/make-skills/main/dist/make-endpoints.zip)           |
-| Functions v2             | [Download](https://raw.githubusercontent.com/integromat/make-skills/main/dist/make-functions-v2.zip)         |
-| Make Credential Requests | [Download](https://raw.githubusercontent.com/integromat/make-skills/main/dist/make-credential-requests.zip) |
+| Skill                    | Download                                                                                                    |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Bundle of all the skills | [Download](https://github.com/integromat/make-skills/releases/latest/download/make-skills.zip)              |
+| Scenario Reference       | [Download](https://github.com/integromat/make-skills/releases/latest/download/make-scenario-reference.zip)  |
+| Scenario Explore         | [Download](https://github.com/integromat/make-skills/releases/latest/download/make-scenario-explore.zip)    |
+| Scenario Building        | [Download](https://github.com/integromat/make-skills/releases/latest/download/make-scenario-building.zip)   |
+| Scenario Operations      | [Download](https://github.com/integromat/make-skills/releases/latest/download/make-scenario-operations.zip) |
+| Make Endpoints           | [Download](https://github.com/integromat/make-skills/releases/latest/download/make-endpoints.zip)           |
+| Functions v2             | [Download](https://github.com/integromat/make-skills/releases/latest/download/make-functions-v2.zip)        |
+| Make Credential Requests | [Download](https://github.com/integromat/make-skills/releases/latest/download/make-credential-requests.zip) |
 
 | Agent           | Skills directory    |
 | --------------- | ------------------- |

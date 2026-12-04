@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## 2.1.0 (2026-12-04)
+
+### Features
+
+* every plugin connects to its own `https://mcp.make.com/<harness>-plugin` URL (`claude-plugin`, `cursor-plugin`, `openai-plugin`, `copilot-plugin`, `devin-plugin`, `grok-plugin`, `openclaw-plugin`, `opencode-plugin`), so the server knows the client already has the skills and leaves out the `skill_list` and `skill_read` tools (Claude keeps them). URLs configured by hand are unchanged.
+
+### Chores
+
+* stop committing the skill zips in `dist/`; the README links the release assets (`releases/latest/download/<name>.zip`), as skills.make.com does
+
 ## 2.0.1 (2026-11-24)
 
 ### Bug Fixes
