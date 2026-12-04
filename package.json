@@ -48,7 +48,7 @@
   ],
   "scripts": {
     "build": "bash build.sh",
-    "version": "node scripts/version.mjs && bash build.sh",
+    "version": "node scripts/version.mjs",
     "version:sync": "node scripts/version.mjs && node scripts/sync-plugins.mjs",
     "check:version": "node scripts/version.mjs --check",
     "check:skills": "node scripts/check-skill-manifests.mjs",

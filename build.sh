@@ -2,9 +2,9 @@
 # Build script for make-skills distribution packages
 # Creates zip files for Claude Desktop/Claude.ai (individual skills) and Claude Code (bundle)
 #
-# Output: dist/<name>.zip, committed for the raw.githubusercontent download links
-# and attached to each GitHub Release by release.yml. The file names carry no
-# version so /releases/latest/download/<name>.zip resolves in every release.
+# Output: dist/<name>.zip (gitignored), attached to each GitHub Release by release.yml.
+# The file names carry no version so /releases/latest/download/<name>.zip resolves
+# in every release.
 #
 # The skills packaged into individual zips AND into the bundle are those with
 # "publish": true in skills.json, the single source of truth. Every skills/

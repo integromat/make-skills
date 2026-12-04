@@ -88,18 +88,18 @@ Everything lives on `main` (the default branch): PRs squash-merge there and ever
 
 **Edit skills only in the root `skills/` (and `assets/`)**, then run `node scripts/sync-plugins.mjs`. It writes real copies into every `plugins/*/` folder, because Codex drops symlinks on install and every client rejects skill paths outside the plugin folder. CI runs it with `--check`; the copies are marked `linguist-generated` so PR diffs collapse them.
 
-The install paths published on [skills.make.com](https://skills.make.com/) are a public contract — keep them working: marketplace `integromat/make-skills` with plugin `make-skills@make-marketplace` (Claude Code, Claude.ai/Desktop), `copilot plugin install integromat/make-skills:plugins/make-skills-copilot`, the Cursor Marketplace listing, the ChatGPT/Codex plugin, `npx skills add integromat/make-skills` (root `skills/`), the `raw.githubusercontent.com/integromat/make-skills/main/dist/*.zip` links, and MCP Registry `com.make/mcp-server`.
+The install paths published on [skills.make.com](https://skills.make.com/) are a public contract — keep them working: marketplace `integromat/make-skills` with plugin `make-skills@make-marketplace` (Claude Code, Claude.ai/Desktop), `copilot plugin install integromat/make-skills:plugins/make-skills-copilot`, the Cursor Marketplace listing, the ChatGPT/Codex plugin, `npx skills add integromat/make-skills` (root `skills/`), the `releases/latest/download/<name>.zip` links, and MCP Registry `com.make/mcp-server`.
 
 **One version** covers the repo: `package.json` is the source, and `scripts/version.mjs` writes it into `package-lock.json`, `server.json`, `.claude-plugin/marketplace.json`, and every plugin manifest that has a version field (Devin's has none). Skills carry no version: `npx skills add` detects updates from a content hash, so a version line would mark every skill as changed on each release. CI fails on drift (`npm run check:version`). To cut a version:
 
-1. `npm version <major|minor|patch|x.y.z>` — `.npmrc` disables the git commit/tag; the `version` hook syncs every target and rebuilds `dist/`.
+1. `npm version <major|minor|patch|x.y.z>` — `.npmrc` disables the git commit/tag; the `version` hook syncs every target.
 2. Update `CHANGELOG.md`, open a `chore: release x.y.z` PR, squash-merge.
 3. A maintainer creates the GitHub Release `vx.y.z` on that commit with **Set as a pre-release** ticked.
-4. `.github/workflows/release.yml` runs on the published release. It checks that the tag matches `package.json` and that every version and skill copy is consistent, publishes `@makehq/skills` to npm, attaches the `dist/` zips, then promotes the release to latest.
+4. `.github/workflows/release.yml` runs on the published release. It checks that the tag matches `package.json` and that every version and skill copy is consistent, publishes `@makehq/skills` to npm, builds the skill zips (`build.sh`, into the gitignored `dist/`) and attaches them, then promotes the release to latest.
 
 A pre-release never becomes the repository's latest release, so `/releases/latest/download/<zip>` keeps serving the previous zips until the new ones are attached; without the tick those links return 404 until the workflow finishes. A version with a pre-release suffix (`2.1.0-beta.1`) stays a pre-release and goes to npm under the `next` dist-tag. To retry a failed run, start the workflow manually with the tag; a version already on npm is skipped.
 
-Merging the bump already ships to clients that compare manifest versions (Claude, Codex, Cursor); clients that follow `main` HEAD (Copilot, `npx skills add`, raw zips) pick up every merged commit — an accepted gap.
+Merging the bump already ships to clients that compare manifest versions (Claude, Codex, Cursor); clients that follow `main` HEAD (Copilot, `npx skills add`) pick up every merged commit — an accepted gap. The zips change only with a published release.
 
 **npm:** the repo root is the `@makehq/skills` package (`files`: `lib/`, `skills/`, `skills.json`). Its `./server` export is the OpenCode plugin, which registers the `make` MCP server and every published skill; `./skills.json` and `./skills/*` let other consumers read the skills without an OpenCode dependency. The workflow publishes it with npm trusted publishing (OIDC, no token; provenance is automatic), configured on npmjs.com for this repository and `release.yml`. The README doubles as the npm page, so its links are absolute.
 
