@@ -11,7 +11,7 @@
   ],
   "mcpServers": {
     "make": {
-      "url": "https://mcp.make.com/v2"
+      "url": "https://mcp.make.com/devin-plugin"
     }
   }
 }

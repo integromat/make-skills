@@ -62,7 +62,17 @@ An HTTP module failing with `This URL is outside the service origins allowed by 
 before sending anything: the connection's **Allowed service origins** (exact `https://host[:port]`; a subdomain
 is another origin) does not list the URL's origin. Fix the URL, or use a connection that lists that origin — it
 is not an IP-allowlisting problem. `…the redirect destination is not allowed by this connection` is the same
-check on a redirect target.
+check on a redirect target. An HTTP v4 module on a keychain API key (`authenticationType: "apiKey"`) reports
+the same texts, and HTTP v3 says `This URL is outside the service origins allowed by the selected API key`.
+Fix the URL (a key's origins are HTTPS only, so an `http://` URL never passes), or create a new key that lists
+the origin: a key's origins cannot be edited.
+
+A module failing with the vendor's own permission error (403, `ACCESS_DENIED`, "insufficient scope") needs a
+connection that holds that permission; no configuration change fixes it. The permission belongs to the
+connection, so moving the call to the app's "Make an API call" or GraphQL module, or to an HTTP module with the
+same token, fails the same way. When re-authorizing the connection still returns the same error, the vendor
+has not granted that permission to the app: name the missing permission and where the vendor lists the app's
+access, instead of re-authorizing again.
 
 ## A webhook that "isn't receiving data"
 

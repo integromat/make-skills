@@ -12,8 +12,10 @@ when its trigger applies.
 **Ground rules.** A 403 means the whole connection must be re-authorized with every permission — never one
 tool. A short text remark beside a result's data is context for that result: use it to move toward the
 user's goal, and tell the user when it matters. `scenario_create`/`scenario_patch` make one save each: put
-everything one change needs in one call, and read a refused write's `errors` as a free dry run. Say what you
-resolved an ambiguous value to ("the Sales channel", "next Monday") *before* the call that acts on it. Details
+everything one change needs in one call, and read a refused write's `errors` as a free dry run. A save
+replaces the scenario; the user gets an earlier one back from **Version history** in the scenario toolbar
+(pick the version, **Restore version**, save), so say that before a change that removes or replaces a module.
+Say what you resolved an ambiguous value to ("the Sales channel", "next Monday") *before* the call that acts on it. Details
 and the refusal contract: `make-scenario-reference`, when something is refused.
 
 ## Build a new scenario
@@ -32,8 +34,8 @@ and the refusal contract: `make-scenario-reference`, when something is refused.
    (`module_options_get` is the same lookup keyed by `module_spec`'s `dynamicFields` and a `connectionId`;
    use one or the other per field, not both.)
 7. Compose the flat list: your ids, one `root: "main"`, everything else `follows` or `parent`, one `config`
-   per module, `filter` for a plain continue-or-stop gate. Google Sheets, Gmail, Make AI Tools or date math
-   involved → [App gotchas](./references/app-gotchas.md) first.
+   per module, `filter` for a plain continue-or-stop gate. Google Sheets, Gmail, Make AI Tools, HTTP with a
+   credential or date math involved → [App gotchas](./references/app-gotchas.md) first.
 8. `scenario_create`, `autoActivate` off unless asked. Fix everything in `errors` and resubmit; relay
    `warnings`.
 9. Verify, then `scenario_activate`. On-demand: `scenario_run` with `inputs`. Polling/scheduled: activate,
@@ -75,5 +77,5 @@ the user sends one real request (or `scenario_trigger_learn` first) → `scenari
 | Placing a Make AI Agent module with tools | [AI agents](./references/ai-agents.md) |
 | A run must remember earlier runs (dedup, counters), or a payload needs a fixed schema | [Data stores](./references/data-stores.md) |
 | The user asks for retries or fallbacks, or failure/data loss is unacceptable — most scenarios need none | [Error handling](./references/error-handling.md) |
-| Finalizing a Google Sheets, Gmail or Make AI Tools config, or a date expression | [App gotchas](./references/app-gotchas.md) |
+| Finalizing a Google Sheets, Gmail, Make AI Tools or authenticated HTTP config, or a date expression | [App gotchas](./references/app-gotchas.md) |
 | A complete `scenario_create` call to pattern from | [Examples](./examples/README.md) |
