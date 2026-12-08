@@ -43,7 +43,7 @@ or a capped list needs narrowing. The skill does not require loading scenario-re
    `/** description */` field comments for help text. Schemas are generated from this source; omit separate
    `inputSchema` and `outputSchema` request fields. Declare only the Endpoints and Connections that code needs. Derive calls from the returned declarations and tool schemas; do not repeat the full
    catalog in the Function or embed credentials in source.
-4. Check source against [STS authoring](references/sts-authoring.md) and contracts against the
+4. Check source against [TypeScript authoring](references/typescript-authoring.md) and contracts against the
    [source-defined contract rules](references/schema-contracts.md) before submission. Use a suitable local
    validator when available, then check Functions host restrictions separately.
 5. Create the Function with `function_create` when creation is within the requested scope. Creation already

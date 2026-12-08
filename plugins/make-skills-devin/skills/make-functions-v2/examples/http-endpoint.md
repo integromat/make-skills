@@ -28,7 +28,7 @@ rejects null, non-object and array responses, and requires a string title before
 output. Keep these checks: the Endpoint's generated output allows optional fields and arbitrary JSON.
 
 The Input and Output types generate the contract; the field comment supplies the title description.
-After checking STS and host restrictions, submit the following when the read is authorized:
+After checking the contract and runtime restrictions, submit the following when the read is authorized:
 
 ```json
 {

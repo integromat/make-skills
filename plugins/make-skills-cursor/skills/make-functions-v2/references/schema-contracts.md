@@ -25,12 +25,12 @@ export default async function main(input: Input): Promise<Output> {
 Use primitives, arrays, local interfaces/type aliases and supported unions. Nullable unions
 retain `null`; `?` permits omission. `false`, zero, empty strings, omitted fields and null
 are different values. Unresolvable, imported, `any` or `unknown` contract types are rejected.
-A leading `/** ... */` comment above a property supplies its description, including nested
+A leading `/** ... */` or `// ...` comment above a property supplies its description, including nested
 and inherited fields. Regular code comments and JSDoc tags do not define schema defaults.
 
 Omit `inputSchema` and `outputSchema` on create, publish and inline-run requests. An older
 cached tool may expose them as required: derive the exact generated schemas using a compatible
-STS analyzer, or refresh the tool metadata. Never invent permissive `{}` schemas to satisfy the
+Function contract analyzer, or refresh the tool metadata. Never invent permissive `{}` schemas to satisfy the
 cache. Supplied schemas are consistency assertions and cannot override the types or comments.
 
 Put runtime defaults and extra business validation in code. Run values are invocation data;
@@ -68,4 +68,4 @@ the complete document is bounded to depth 128 and 20,000 nodes. Avoid copying la
 without reducing them to the actual input/output contract. These are contract limits, not Run payload limits.
 
 Match contracts to actual behavior, including explicit nulls and error handling. If the server reports an
-unsupported keyword, implement its validation in STS-compatible source and preserve the generated shape. Revalidate the source before a new execution attempt.
+unsupported keyword, implement its validation in TypeScript source and preserve the generated shape. Revalidate the source before a new execution attempt.

@@ -27,8 +27,8 @@ it neither cancels existing Runs nor reverses their effects.
 
 ## Repair a rejected candidate
 
-There is no validation-only Functions MCP tool. When an appropriate local STS validator is available, use
-it before submission; passing it does not establish host compatibility or schema validity. Check imports,
+There is no validation-only Functions MCP tool. When the current Function contract analyzer is available locally, use
+it before submission; passing it does not establish Endpoint host compatibility. Check imports,
 direct Endpoint calls, literal connection labels and declared dependencies separately.
 
 For a confirmed pre-execution source/schema rejection, read the reported rule, location and message; fix
