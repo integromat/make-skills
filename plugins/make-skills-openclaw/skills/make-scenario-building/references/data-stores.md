@@ -37,8 +37,9 @@ State the store and structure names you picked or created before the scenario wr
 
 ## Patterns
 
-- **Dedup.** Key = the source item's stable id. Look the key up → `filter` on "does not exist" → process →
-  add the record with that key. Add *after* processing succeeds, or a failed run marks the item as seen.
+- **Dedup.** Key = the source item's stable id. Look the key up with **Check the existence of a record**,
+  which answers `exist` true or false for every key (**Get a record** is for reading what a record holds) →
+  `filter` on "does not exist" → process → add the record with that key. Add *after* processing succeeds, or a failed run marks the item as seen.
 - **Counter / running total.** Get the record → compute the new value in the mapper → update the record.
   Not safe under parallel runs; set the scenario to sequential (`settings_set`) when the count must be exact.
 - **Shared lookup** — only on an explicit request. One scenario maintains the store; others only read it.
