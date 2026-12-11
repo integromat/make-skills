@@ -6,7 +6,6 @@ for JSON-compatible types and field descriptions.
 
 Function bodies use ordinary erasable TypeScript. Helpers, arrow functions, callbacks, early returns,
 short-circuit expressions, switch, break, continue, do/while and try/catch/finally are supported.
-Diagram labels and STS grammar checks are no longer required.
 
 ```typescript
 interface Input { values: number[] }
@@ -35,7 +34,6 @@ Endpoint side effects; it is never a validation-only substitute.
 
 ## Execution and recovery
 
-Removing STS does not change execution or retries. Eligible platform failures can retry the whole Function
-within its attempt limit, only before an Endpoint call has been claimed. Execution does not resume at a
-source statement or replay completed steps. An uncertain Endpoint call is never automatically sent again.
+Eligible platform failures can retry the whole Function within its attempt limit, only before an Endpoint
+call has been claimed. Execution does not resume at a source statement or replay completed steps. An uncertain Endpoint call is never automatically sent again.
 Read [execution and recovery](execution-and-recovery.md) before repeating a Run.

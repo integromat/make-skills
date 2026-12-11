@@ -1,5 +1,10 @@
 # Execution and recovery
 
+Published Runs execute only the current version. An explicit `version` asserts that it is still current;
+a stale value returns `FUNCTION_VERSION_NOT_CURRENT` without admitting a Run. Read the current source and
+contract before deciding whether to execute it. Do not remove the version guard or retry with a newer version
+automatically. Historical versions remain readable.
+
 Both published and inline submissions return promptly with an admitted Run. Inline execution can call real
 Endpoints even when the associated Function is inactive. Neither submission is a dry run or safe to repeat
 merely because it timed out.

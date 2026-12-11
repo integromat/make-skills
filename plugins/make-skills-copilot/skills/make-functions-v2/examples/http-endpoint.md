@@ -36,7 +36,7 @@ After checking the contract and runtime restrictions, submit the following when 
   "arguments": {
     "teamId": 7,
     "content": {
-      "source": "interface Input {}\ninterface Output {\n  /** Title of the retrieved post. */\n  title: string;\n}\n\nexport default async function main(input: Input): Promise<Output> {\n  const response = await make.endpoints.http.v4.makeRequest({\n    input: { url: 'https://jsonplaceholder.typicode.com/posts/1', method: 'GET' },\n    connection: 'publicApi'\n  });\n  if (response.statusCode !== 200) { // @label Reject unsuccessful response\n    throw new Error('Expected HTTP 200');\n  }\n  const data = response.data;\n  if (data === null) { // @label Reject null response\n    throw new Error('Expected a JSON object');\n  }\n  if (typeof data !== 'object') { // @label Reject non-object response\n    throw new Error('Expected a JSON object');\n  }\n  const isArray = Array.isArray(data);\n  if (isArray) { // @label Reject array response\n    throw new Error('Expected a JSON object');\n  }\n  const post = data as { title?: unknown };\n  if (typeof post.title !== 'string') { // @label Reject missing title\n    throw new Error('Expected a string title');\n  }\n  return { title: post.title };\n}\n",
+      "source": "interface Input {}\ninterface Output {\n  /** Title of the retrieved post. */\n  title: string;\n}\n\nexport default async function main(input: Input): Promise<Output> {\n  const response = await make.endpoints.http.v4.makeRequest({\n    input: { url: 'https://jsonplaceholder.typicode.com/posts/1', method: 'GET' },\n    connection: 'publicApi'\n  });\n  if (response.statusCode !== 200) {\n    throw new Error('Expected HTTP 200');\n  }\n  const data = response.data;\n  if (data === null) {\n    throw new Error('Expected a JSON object');\n  }\n  if (typeof data !== 'object') {\n    throw new Error('Expected a JSON object');\n  }\n  const isArray = Array.isArray(data);\n  if (isArray) {\n    throw new Error('Expected a JSON object');\n  }\n  const post = data as { title?: unknown };\n  if (typeof post.title !== 'string') {\n    throw new Error('Expected a string title');\n  }\n  return { title: post.title };\n}\n",
       "connections": {
         "publicApi": 123
       },
@@ -66,7 +66,7 @@ interpret admission as success or start another Run while waiting. If the respon
 To save this as a new Function, pass the same `content` with the discovered team and a chosen name to
 `function_create`; that creates inactive version 1. For an existing Function, read its latest version and
 publish this tested content with `function_version_publish` and `expectedLatestVersion`. Follow the
-[authoring workflow](authoring.md) for activation, an explicit selected-version Run, output retrieval and
+[authoring workflow](authoring.md) for activation, a Run guarded by the current version, output retrieval and
 requested cleanup. Inline execution alone creates no saved Function to delete.
 
 The public example's source and schemas are checked with local validators. Live execution also requires a

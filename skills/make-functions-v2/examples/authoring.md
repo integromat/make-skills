@@ -46,12 +46,15 @@ example below needs no Endpoints or Connections.
 {"tool":"function_activate","arguments":{"functionId":42,"etag":"\"returned-etag\""}}
 ```
 
-7. Execute the returned published version explicitly (2 in this example) and retrieve the new Run ID with
-   `function_run_get`:
+7. Execute the returned published version explicitly (2 in this example), asserting it is still current,
+   and retrieve the new Run ID with `function_run_get`:
 
 ```json
 {"tool":"function_run_create","arguments":{"functionId":42,"version":2,"data":{"value":3}}}
 ```
+
+If another version was published, this request fails with a version conflict. Read the current content and
+resolve the intended version before a new submission; do not omit `version` to bypass the conflict.
 
 Check terminal success and the output; neither publication nor admission proves execution succeeded. If
 cleanup was requested, read a fresh ETag for `function_deactivate`, then use the ETag it returns (or re-read)

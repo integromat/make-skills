@@ -71,7 +71,7 @@ checks, use the [HTTP Endpoint example](examples/http-endpoint.md).
 5. Report what was tested and what remains unverified. A successful inline test does not publish the tested
    content or activate the Function. Resolve failures before promoting the candidate.
 
-## 4. Publish and run the selected version
+## 4. Publish and run the current version
 
 1. Read the latest version before publication. Submit the tested content through `function_version_publish`
    with `expectedLatestVersion`. On conflict, inspect the newly published version and reconcile the intended
@@ -79,7 +79,8 @@ checks, use the [HTTP Endpoint example](examples/http-endpoint.md).
 2. If activation is requested, read the current Function and use its ETag with `function_activate`.
    Publication and activation are separate changes.
 3. Submit `function_run_create` only when execution is authorized. Pass the version explicitly when the task
-   concerns a tested or selected version; omission selects whichever version is latest at admission.
+   requires the tested version to remain current. A stale version is rejected; omission selects the latest
+   version at admission. On conflict, inspect the current content before deciding whether to run it.
 4. Retrieve output through `function_run_get`. Use `function_run_list` and its version/time filters for
    history, not as a reason to launch another execution.
 
