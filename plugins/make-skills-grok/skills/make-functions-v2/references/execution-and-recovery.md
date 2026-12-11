@@ -1,5 +1,10 @@
 # Execution and recovery
 
+Published Runs execute only the current version. An explicit `version` asserts that it is still current;
+a stale value returns `FUNCTION_VERSION_NOT_CURRENT` without admitting a Run. Read the current source and
+contract before deciding whether to execute it. Do not remove the version guard or retry with a newer version
+automatically. Historical versions remain readable.
+
 Both published and inline submissions return promptly with an admitted Run. Inline execution can call real
 Endpoints even when the associated Function is inactive. Neither submission is a dry run or safe to repeat
 merely because it timed out.
@@ -27,8 +32,8 @@ it neither cancels existing Runs nor reverses their effects.
 
 ## Repair a rejected candidate
 
-There is no validation-only Functions MCP tool. When an appropriate local STS validator is available, use
-it before submission; passing it does not establish host compatibility or schema validity. Check imports,
+There is no validation-only Functions MCP tool. When the current Function contract analyzer is available locally, use
+it before submission; passing it does not establish Endpoint host compatibility. Check imports,
 direct Endpoint calls, literal connection labels and declared dependencies separately.
 
 For a confirmed pre-execution source/schema rejection, read the reported rule, location and message; fix
