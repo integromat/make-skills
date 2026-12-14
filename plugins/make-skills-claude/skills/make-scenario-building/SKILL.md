@@ -23,8 +23,7 @@ and the refusal contract: `make-scenario-reference`, when something is refused.
 1. Pin the design in words the user agrees with: every app by name (ask when they name a category — "email",
    "a form", "AI"), what starts it, what moves where, what happens to non-matching items. An app the user names
    is kept, Make's own included when named as an app: "the Email app" is Make's `email` (any SMTP/IMAP account),
-   not the email category; the same holds for Data store (`datastore`), HTTP (`http`), Webhooks (`gateway`),
-   Tools (`util`), JSON (`json`) and Text parser (`regexp`).
+   not the email category.
 2. `environment_get` → `organizationId`/`teamId`.
 3. `app_find` with the user's words, once per goal. Given an instant and a polling trigger for the same
    source, say which you chose and why.
