@@ -1,6 +1,6 @@
 ---
 name: app-gotchas
-description: High-frequency configuration mistakes on Google Sheets, Gmail, Make AI Tools, HTTP auth, and IML dates that pass `scenario_create`/`scenario_patch` validation and only fail at run time or leak a credential. Check before finalizing a `config` for one of those.
+description: High-frequency configuration mistakes on Google Sheets, Gmail, Make AI Tools, Make Chat, HTTP auth, and IML dates that pass `scenario_create`/`scenario_patch` validation and only fail at run time or leak a credential. Check before finalizing a `config` for one of those.
 ---
 
 # Common app gotchas
@@ -37,6 +37,28 @@ Gmail (`google-email:*`) authenticates with a **different connection type** than
 `"medium"`, `"large"` — a provider model id such as `"gpt-4o-mini"` is rejected. Users without that connection
 get the same result from the provider's own app (OpenAI, Anthropic, Gemini) via `connection_create`, which
 does take provider model ids. When `module_spec` marks `model` dynamic, resolve it instead of assuming.
+
+## Make Chat (`chat:*`)
+
+Make Chat is a chat window hosted by Make: each message a person sends starts one run of the scenario, and
+that run answers it. When `app_find` does not return `chat`, the account does not have it; build with a
+custom webhook or a messaging app instead.
+
+- **Every run must reach exactly one `chat:ChatRespond`** (Send a chat reply). It sends the reply and lets
+  the person send the next message. A run that ends without it shows "No reply sent" in the chat. Saving does
+  not check this, so a missing reply shows up only when someone chats.
+- **A router runs every route whose filter passes.** Make the routes mutually exclusive, with a fallback
+  route, and end each one in its own `chat:ChatRespond`; overlapping routes send two replies to one message.
+- **`chat:ChatSendText` (Send a chat update) is for progress only.** It does not end the turn, so it never
+  replaces the reply.
+- **The scenario starts with `chat:TriggerUserMessage`**; both chat actions fail in a scenario any other
+  trigger started. Do not map `chatId` or `sessionId` into the chat actions: the trigger binds them to the
+  run. Mapping `sessionId` into an AI agent's conversation id is how the agent remembers earlier turns.
+- **Scheduling is `immediately` once the chat is in use.** A timed schedule answers one waiting message per
+  run, so replies lag by the interval. The chat accepts messages only while the scenario is on.
+- **Only a run started by a live chat message reaches the chat.** A replayed execution sends nothing.
+- **Limits:** a message or reply holds at most 20,000 characters, and a longer reply fails the run, so bound
+  the AI output. A message carries up to 5 images, 4 MB in total. A conversation expires after 30 days.
 
 ## HTTP (`http:*`) authentication
 
