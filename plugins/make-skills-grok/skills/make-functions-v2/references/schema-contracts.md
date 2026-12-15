@@ -25,6 +25,10 @@ export default async function main(input: Input): Promise<Output> {
 Use primitives, arrays, local interfaces/type aliases and supported unions. Nullable unions
 retain `null`; `?` permits omission. `false`, zero, empty strings, omitted fields and null
 are different values. Unresolvable, imported, `any` or `unknown` contract types are rejected.
+Do not use `__proto__`, `constructor`, `prototype` or `__super__` as property names in
+input/output contracts or values, including nested objects and dynamic dictionaries. Rename
+these keys before passing external data to a Function. The names remain valid as ordinary
+string values, including text that looks like JSON; do not rename or filter string contents.
 A leading `/** ... */` or `// ...` comment above a property supplies its description, including nested
 and inherited fields. Regular code comments and JSDoc tags do not define schema defaults.
 
