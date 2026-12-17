@@ -13,14 +13,7 @@ export default async function main(input: Input): Promise<Output> {
     throw new Error('Expected HTTP 200');
   }
   const data = response.data;
-  if (data === null) {
-    throw new Error('Expected a JSON object');
-  }
-  if (typeof data !== 'object') {
-    throw new Error('Expected a JSON object');
-  }
-  const isArray = Array.isArray(data);
-  if (isArray) {
+  if (data === null || typeof data !== 'object' || Array.isArray(data)) {
     throw new Error('Expected a JSON object');
   }
   const post = data as { title?: unknown };
