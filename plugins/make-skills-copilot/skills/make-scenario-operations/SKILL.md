@@ -22,6 +22,10 @@ no tool seems to fit.
   history.
 - **webhook** — **nothing runs**. The response hands back the webhook URL (or names the app event). Do not
   report the scenario as "run"; have the user send a real request and check `scenario_execution_list`.
+  Requests already **`queued`** on the webhook (`scenario_trigger_inspect`) run first, oldest first, so the next
+  run may process one of those instead of the user's request: compare the run's trigger output with what they
+  sent before calling it a test of their request. (In the editor, Run once asks about a non-empty queue: "Use
+  existing data" runs the queued requests, "Wait for new data" waits for a new one.)
 
 An inactive scenario refuses with a pointer to `scenario_activate` — new scenarios start inactive. A
 `"pending"` status means the run outlived the wait: check `scenario_execution_get` with the `executionId`, do
