@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## 2.1.1 (2026-12-18)
+
+### Bug Fixes
+
+* make-functions-v2: align authoring, input contracts and execution guidance with source-defined TypeScript Functions ([#93](https://github.com/integromat/make-skills/pull/93))
+* keep the app the user names, including Make's built-in apps ([#102](https://github.com/integromat/make-skills/pull/102))
+* use Check the existence of a record for data store deduplication ([#99](https://github.com/integromat/make-skills/pull/99))
+* explain HTTP API key allowed service origins in authentication and run-error guidance ([#96](https://github.com/integromat/make-skills/pull/96))
+
 ## 2.1.0 (2026-12-04)
 
 ### Features
