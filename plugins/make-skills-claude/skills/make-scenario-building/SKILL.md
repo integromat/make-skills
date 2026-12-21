@@ -28,7 +28,8 @@ and the refusal contract: `make-scenario-reference`, when something is refused.
 3. `app_find` with the user's words, once per goal. Given an instant and a polling trigger for the same
    source, say which you chose and why. Actions on Make itself (scenarios, folders, teams, users,
    connections, webhooks, executions) use the Make app (`make`), and its Make an API Call for an endpoint
-   with no module: never an HTTP module with a hand-typed Make API token and zone URL. It is paid plans only.
+   with no module, not an HTTP module with a hand-typed Make API token and zone URL. The Make app is on paid
+   plans only; where the plan lacks it, use an HTTP module.
 4. `module_spec` for every planned module in one call, `schemas: true` — it gives each module's exact
    `config` shape and its `dynamic` paths.
 5. Connections: reuse an id from `connection.existing`; otherwise one `connection_create` for every app,
