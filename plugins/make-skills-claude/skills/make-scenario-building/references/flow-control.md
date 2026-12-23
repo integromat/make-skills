@@ -99,6 +99,16 @@ Validation refuses a `feeder` that does not point at an upstream module. An iter
 means every module after it runs per item — deliberately fine for "notify per row", wrong for "send one
 summary".
 
+A search that finds nothing can still pass one empty bundle: many apps' search modules do (it carries only
+`__IMTLENGTH__: 0`), and so does a data store search with `continueWhenNoRes` on. The aggregator collects
+it, so `builtin:BasicAggregator` outputs `array: [{}]` and `__IMTAGGLENGTH__: 1`, and a `count` in
+`util:FunctionAggregator2` returns 1. To branch on "nothing found", test a field every real result has on
+the first item, one the aggregator collects: `{{<aggregatorId>.array[1].id}}` with `notexist` (nothing
+found) or `exist` (found). Never test the count against 0: `length(<aggregatorId>.array)`,
+`__IMTAGGLENGTH__`, an `array:` operator on the array, or a count result. Keep `flags.stopIfEmpty` off when
+the flow needs a "nothing found" path: with it on, a search that returns no bundle at all leaves the
+aggregator with nothing to output, and the route ends before any filter.
+
 ## Variables
 
 `util:SetVariable2` (`mapper: {name, scope: "roundtrip" | "execution", value}`) stores a value the rest of the
