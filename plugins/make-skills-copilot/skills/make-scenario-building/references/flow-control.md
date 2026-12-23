@@ -30,6 +30,10 @@ typed by kind — `text:equal`, `text:notequal`, `text:contain`, `text:startwith
 `boolean:equal`, `array:contain`, `exist`, `notexist` (no `b` for the last two). A blocked item stops
 there — every module downstream on that path skips it silently, with no error and no output.
 
+A search module's bundles carry `__IMTINDEX__` (their position, starting at **1**) and `__IMTLENGTH__`
+(how many came). "Only the first result" is `{{N.__IMTINDEX__}}` `number:equal` `1`; a test against 0 never
+passes.
+
 Use a filter, not a router or if-else, when the only requirement is "proceed if…". Never put a filter on the
 first module of an if-else branch: the engine deletes it. Put the condition on the branch instead.
 
