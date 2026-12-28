@@ -27,10 +27,11 @@ no tool seems to fit.
   sent before calling it a test of their request. (In the editor, Run once asks about a non-empty queue: "Use
   existing data" runs the queued requests, "Wait for new data" waits for a new one.)
 
-Before the first run of a scenario whose source can return many bundles (a search or list module, an HTTP
-request with pagination, an iterator, a polling trigger), tell the user what the run can cost and offer a
-smaller one: a limit of 10,000 items through two modules is about 20,000 operations. If they want the full
-run, run it. If you lowered a limit for the test, restore it afterwards.
+Before the first `scenario_activate` or `scenario_run` of a scenario whose source can return many bundles (a
+search or list module, an HTTP request with pagination, an iterator, a polling trigger), tell the user what
+the run can cost and offer to lower the limit first (`scenario_patch`): 10,000 items through two modules is up
+to 20,000 operations. A scheduled scenario can run as soon as it is on. Count only the modules before the
+first filter or aggregator. If they want the full run, run it. Restore a limit you lowered for the test.
 
 An inactive scenario refuses with a pointer to `scenario_activate` — new scenarios start inactive. A
 `"pending"` status means the run outlived the wait: check `scenario_execution_get` with the `executionId`, do
