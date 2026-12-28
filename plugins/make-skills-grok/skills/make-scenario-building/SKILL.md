@@ -66,6 +66,11 @@ the user sends one real request (or `scenario_trigger_learn` first) → `scenari
 - **Filter vs if-else vs router.** Skip non-matching items and nothing else → `filter`. Non-matching items
   need their own action → `builtin:BasicIfElse` (+ `builtin:BasicMerge` to rejoin). Several arms that may all
   fire → `builtin:BasicRouter`.
+- **Filter before the per-item steps.** Every bundle a source returns runs each later module once, and each of
+  those is an operation the user pays for. Put a condition on the source's own data (stage is Ready) in the
+  source's request when the API supports it, otherwise in the `filter` of the first module after it, whatever
+  order the user described the steps in. Only a condition on a lookup's result (not handled yet) goes after
+  the lookup; do not join the two in one filter.
 - **Do not over-build.** No error handlers, aggregators or variables unless the design needs them.
 
 ## References — load only on the trigger
