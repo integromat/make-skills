@@ -94,7 +94,7 @@ The [`@makehq/skills`](https://www.npmjs.com/package/@makehq/skills) npm package
 
 or install it globally with `opencode plugin add @makehq/skills`. The plugin registers the `make` MCP server (`https://mcp.make.com/opencode-plugin`; run `opencode mcp auth make` or sign in on first use) and every skill. An MCP server you already named `make` is kept as configured. It uses the OpenCode 2 plugin API.
 
-The package can also be read from code. `@makehq/skills/skills.json` lists each skill with its `publish` and `mcp` flags, and each skill lives in `@makehq/skills/skills/<name>/` with its `SKILL.md`, `references/` and `examples/`:
+The package can also be read from code. `@makehq/skills/skills.json` lists each skill with its `mcp` flag (whether it needs the Make MCP server), and each skill lives in `@makehq/skills/skills/<name>/` with its `SKILL.md`, `references/` and `examples/`:
 
 ```js
 import { createRequire } from 'node:module';
@@ -192,7 +192,15 @@ an agent conversation. See [Functions access and discovery](https://github.com/i
 
 ## Contributing
 
-Open pull requests against `main`. See [CLAUDE.md](https://github.com/integromat/make-skills/blob/main/CLAUDE.md) for the repository layout, the skill-writing rules and the release steps.
+Skills live in the root `skills/` folder. Each client plugin under `plugins/` carries its own copy, because plugin installers don't follow links to files outside the plugin. The copies are generated but committed, so a pull request contains both.
+
+1. Edit or add a skill in `skills/`, never in `plugins/*/skills/`.
+2. Run `node scripts/sync-plugins.mjs` to refresh the copies (Node.js only, nothing to install).
+3. Commit both and open a pull request against `main`. CI checks that the copies match, that every skill is registered, and that skills stay small and free of broken links and secrets.
+
+Merged changes reach clients that follow `main` right away; the other plugins, the npm package and the zips get them with the next release.
+
+See [AGENTS.md](https://github.com/integromat/make-skills/blob/main/AGENTS.md) for registering a new skill, the writing rules and the repository layout, and [RELEASING.md](https://github.com/integromat/make-skills/blob/main/RELEASING.md) for releases.
 
 ## License
 
