@@ -6,9 +6,9 @@
 # The file names carry no version so /releases/latest/download/<name>.zip resolves
 # in every release.
 #
-# The skills packaged into individual zips AND into the bundle are those with
-# "publish": true in skills.json, the single source of truth. Every skills/
-# folder must be listed there (enforced by scripts/check-skill-manifests.mjs).
+# The skills packaged into individual zips AND into the bundle are those listed
+# in skills.json. Every skills/ folder must be listed there (enforced by
+# scripts/check-skill-manifests.mjs).
 
 set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "$0")" && pwd)"
@@ -26,12 +26,12 @@ node "$REPO_ROOT/scripts/sync-plugins.mjs"
 DIST_DIR="$REPO_ROOT/dist"
 VERSION=$(jq -r '.version' "$REPO_ROOT/package.json")
 
-# Skills to publish
+# Skills to package
 # (read loop rather than mapfile for portability with macOS bash 3.2)
 SKILLS=()
 while IFS= read -r _skill; do
     [ -n "$_skill" ] && SKILLS+=("$_skill")
-done < <(jq -r '.skills | to_entries[] | select(.value.publish) | .key' "$REPO_ROOT/skills.json")
+done < <(jq -r '.skills | keys_unsorted[]' "$REPO_ROOT/skills.json")
 
 # Cleanup temp dirs on exit/error/interrupt
 _CLEANUP_DIRS=()
@@ -59,7 +59,7 @@ for skill in "${SKILLS[@]}"; do
     (cd "$TMPDIR" && zip -rq "$DIST_DIR/${skill}.zip" "$skill/" -x "*.DS_Store")
 done
 
-# Build complete bundle (for Claude Code) — only published skills
+# Build complete bundle (for Claude Code)
 echo "Building complete bundle..."
 
 TMPDIR=$(mktemp -d "${TMPDIR:-/tmp}/make-skills.XXXXXX")

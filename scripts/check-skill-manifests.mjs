@@ -1,9 +1,8 @@
 #!/usr/bin/env node
-// Drift guard for skills.json, the single source of truth for which skills exist and where they ship:
-//   - publish: shipped through the plugins, release zips and `npx skills add`
-//   - mcp: needs the Make MCP server, which also serves it over MCP
+// Drift guard for skills.json, the list of skills this repo ships. Its `mcp` flag marks the skills that
+// need the Make MCP server, which also serves them over MCP.
 // Every skills/ folder must be listed, so a new skill fails CI instead of being silently left out.
-// package.json agents.skills[] (read by the Open Agent Skills tooling) must match the published skills.
+// package.json agents.skills[] (read by the Open Agent Skills tooling) must match it.
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -19,7 +18,7 @@ const errors = [];
 const sorted = (s) => [...s].sort();
 const diff = (a, b) => sorted(a).filter((x) => !b.has(x));
 
-const FLAGS = ['publish', 'mcp'];
+const FLAGS = ['mcp'];
 const entries = Object.entries(manifest.skills ?? {});
 if (!entries.length) errors.push('skills.json has no "skills" entries.');
 
@@ -30,14 +29,9 @@ for (const [name, entry] of entries) {
   const invalid = FLAGS.filter((f) => typeof entry?.[f] !== 'boolean');
   if (unknown.length) errors.push(`skills.json "${name}" has unknown field(s): ${unknown.join(', ')}`);
   if (invalid.length) errors.push(`skills.json "${name}" must set ${invalid.join(', ')} to true or false`);
-  // The MCP server serves only what is also published, so the two channels never disagree on a skill's content
-  if (entry?.mcp === true && entry?.publish !== true) {
-    errors.push(`skills.json "${name}" sets mcp without publish`);
-  }
 }
 
 const listed = new Set(entries.map(([name]) => name));
-const published = new Set(entries.filter(([, e]) => e?.publish === true).map(([name]) => name));
 const mcp = entries.filter(([, e]) => e?.mcp === true);
 
 // 2. every skills/ folder is listed, and every listed skill has a folder
@@ -50,7 +44,7 @@ const unlisted = diff(onDisk, listed);
 if (unlisted.length) {
   errors.push(
     `Skill folder(s) present in skills/ but not in skills.json: ${unlisted.join(', ')}. ` +
-      `Add each with "publish": true to ship it, or false to hold it back.`,
+      `Add each with "mcp": true if it needs the Make MCP server, or false if not.`,
   );
 }
 const missingOnDisk = diff(listed, onDisk);
@@ -58,13 +52,13 @@ if (missingOnDisk.length) {
   errors.push(`skills.json lists skill(s) with no folder in skills/: ${missingOnDisk.join(', ')}`);
 }
 
-// 3. package.json agents.skills[] names must equal the published skills
+// 3. package.json agents.skills[] names must equal the skills in skills.json
 const pkgSkills = new Set((pkg.agents?.skills ?? []).map((s) => s.name));
-const pkgMissing = diff(published, pkgSkills);
-const pkgExtra = diff(pkgSkills, published);
+const pkgMissing = diff(listed, pkgSkills);
+const pkgExtra = diff(pkgSkills, listed);
 if (pkgMissing.length || pkgExtra.length) {
   errors.push(
-    `package.json agents.skills is out of sync with the published skills in skills.json` +
+    `package.json agents.skills is out of sync with skills.json` +
       (pkgMissing.length ? ` — missing: ${pkgMissing.join(', ')}` : '') +
       (pkgExtra.length ? ` — unexpected: ${pkgExtra.join(', ')}` : ''),
   );
@@ -77,6 +71,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(
-  `✓ Skill manifests in sync (${published.size} published, ${listed.size - published.size} held back, ${mcp.length} served over MCP).`,
-);
+console.log(`✓ Skill manifests in sync (${listed.size} skills, ${mcp.length} served over MCP).`);
