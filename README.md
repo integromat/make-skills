@@ -192,6 +192,8 @@ an agent conversation. See [Functions access and discovery](https://github.com/i
 
 ## Contributing
 
+The list of skills is deliberately short: each one helps an agent work with Make through the MCP server. Guides to the REST API, the CLI or an SDK belong with those products. If you have an idea for a new skill, open an issue before writing it.
+
 Skills live in the root `skills/` folder. Each client plugin under `plugins/` carries its own copy, because plugin installers don't follow links to files outside the plugin. The copies are generated but committed, so a pull request contains both.
 
 1. Edit or add a skill in `skills/`, never in `plugins/*/skills/`.

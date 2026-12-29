@@ -2,12 +2,26 @@
 
 Guidance for AI agents working in this repository.
 
+## What belongs here
+
+This is a small, curated list of skills for working with Make **through the Make MCP server**. Every skill ships to every user of every plugin and competes for the agent's attention, so the default answer to a new skill is no.
+
+Before creating a skill, or adding a new topic to an existing one, check all three:
+
+1. **It runs on the MCP server.** The workflow calls Make MCP tools, directly or by handing over to a skill here that does. A guide to the Make REST API, `make-cli`, an SDK or a third-party product fails this, even when it is about Make. It belongs in the repository or docs of that product.
+2. **It adds what the tools don't say.** If better tool descriptions would solve the problem, fix them in the MCP server repository.
+3. **No existing skill covers it.** Extend that skill instead.
+
+If any check fails, **push back before writing files**: tell the user which one failed and why, and suggest where the content should live. Don't reshape the idea to pass, for example by adding a token MCP call to a CLI guide. The point is to save everyone's time, since the code owners are likely to decline such a PR. If the user still wants to go ahead, do the work, and name the failed check in the PR description so reviewers can decide.
+
+`make-endpoints` (CLI only) and the SDK/REST parts of `make-credential-requests` are existing exceptions, not precedents.
+
 ## Adding or changing a skill
 
 The root `skills/` and `assets/` are the source of truth. Never edit `plugins/*/skills/` or `plugins/*/assets/`: they are generated copies, and the sync overwrites them. They are committed as real files because Codex drops symlinks on install and every client rejects skill paths outside the plugin folder.
 
 1. Edit `skills/<skill-name>/`, following [Writing skills for this surface](#writing-skills-for-this-surface). Exception: `make-endpoints` is mirrored from `make-endpoints-sdk`, so change it there first (see [Skills](#skills)).
-2. For a new skill:
+2. For a new skill that passes [What belongs here](#what-belongs-here):
    - Create `SKILL.md` with YAML frontmatter (`name` equal to the folder name, `description`), per the [Agent Skills spec](https://agentskills.io/specification). Put concepts in `references/` and complete calls in `examples/`.
    - List it in `skills.json`, with `mcp: true` if it needs the Make MCP server (that server then also serves it to MCP clients), and in `package.json` `agents.skills[]`.
    - Add it to the skill and download tables in `README.md`, and to [Skills](#skills) below.
@@ -95,8 +109,11 @@ Four scenario skills, one Functions v2 skill, one standalone Endpoints skill and
 ## Writing skills for this surface
 
 - **Less is more.** The MCP server performs well with no skill loaded; a skill nudges and sequences. Tool-specific facts (what a field means, which values it takes) belong in the tool's own description or schema in the server repo, not here — a skill should not repeat what `tools/list` already says.
-- **SKILL.md is workflows.** Numbered steps and the decisions the tools cannot make. Concepts go in `references/`, complete calls in `examples/`.
-- **Say when to load a reference.** Each reference link states the trigger that makes it worth reading, so an agent does not load error-handling guidance for a notification scenario.
+- **Actionable.** SKILL.md is workflows: what to call, in which order, what to check in the result, and the decisions the tools cannot make. Cut background that doesn't change what the agent does next.
+- **Name the MCP tools.** Write `scenario_execution_inspect`, not "look at the failed run". A draft that names no tool, and hands over to no skill that does, probably doesn't belong here.
+- **Progressive disclosure.** SKILL.md is loaded whole every time, so it holds only what most runs need. Details for some cases go in `references/`, complete calls in `examples/`. Each link states the trigger that makes the file worth reading, so an agent does not load error-handling guidance for a notification scenario.
+- **Hand over to other skills, don't repeat them.** Name the skill for the next step: a failing scenario found while exploring goes to `make-scenario-operations`, an automation idea to `make-scenario-building`. Repeating a sentence is fine, such as the "Ground rules" blocks; repeating a section or a reference is not. `make-scenario-operations` ends with a good example ("Not covered here").
+- **No scripts.** Skills must work in cloud clients with no shell, file system or package install. Don't ship files to execute or make a step depend on a terminal. Code that is itself the content, such as a Function's source in `make-functions-v2`, is fine.
 - **Only what the selected surface can do.** Scenario guidance must match the current MCP tool contracts; unsupported custom IML functions or DLQ retry are not implied by related reads. Endpoints guidance must match the published SDK/CLI and distinguish bundled metadata from live team availability. Do not promise future interface centralisation or discovery features.
 - Skill descriptions use third person; the body avoids second person. Size budget, enforced in CI by `scripts/check-skill-content.mjs` (`npm run check:content`): SKILL.md ≤ 10,000 chars and ≤ 1,400 words, each other `.md` ≤ 2,000 words, a whole skill ≤ 10,000 words and ≤ 40 files. The same check fails on broken relative links, references SKILL.md never links, frontmatter `name` ≠ folder, and credentials or internal Make hosts; it warns on pinned package versions.
 
