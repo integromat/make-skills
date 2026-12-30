@@ -40,7 +40,8 @@ and the refusal contract: `make-scenario-reference`, when something is refused.
    credential or date math involved → [App gotchas](./references/app-gotchas.md) first.
 8. `scenario_create`, `autoActivate` off unless asked. Fix everything in `errors` and resubmit; relay
    `warnings`.
-9. Verify, then `scenario_activate`. On-demand: `scenario_run` with `inputs`. Polling/scheduled: activate,
+9. Verify, say what a run can cost when the source can return many bundles (a scheduled scenario can run as
+   soon as it is on), then `scenario_activate`. On-demand: `scenario_run` with `inputs`. Polling/scheduled: activate,
    `scenario_run`, `scenario_execution_get`. Webhook: the *user* sends one real request — `scenario_run`
    does not exercise a webhook. Then give `https://<zone>.make.com/<teamId>/scenarios/<scenarioId>`.
 
@@ -66,6 +67,12 @@ the user sends one real request (or `scenario_trigger_learn` first) → `scenari
 - **Filter vs if-else vs router.** Skip non-matching items and nothing else → `filter`. Non-matching items
   need their own action → `builtin:BasicIfElse` (+ `builtin:BasicMerge` to rejoin). Several arms that may all
   fire → `builtin:BasicRouter`.
+- **Filter before the per-item steps.** Every bundle a source returns runs each later module once, and each of
+  those is an operation the user pays for. Put a condition on the source's own data (stage is Ready) in the
+  source's request when the API supports it, otherwise in the `filter` of the first module that runs per item
+  (the one after the iterator, when the source returns one bundle with an array), whatever order the user
+  described the steps in. Only a condition on a lookup's result (not handled yet) goes after
+  the lookup; do not join the two in one filter.
 - **Do not over-build.** No error handlers, aggregators or variables unless the design needs them.
 
 ## References — load only on the trigger
