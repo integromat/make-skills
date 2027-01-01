@@ -106,6 +106,21 @@ const { skills } = require(manifest);
 const dirs = Object.keys(skills).map((name) => join(dirname(manifest), 'skills', name));
 ```
 
+### Agent Foundation (a13n)
+
+Make is included as a built-in remote MCP preset (OAuth) in [Agent Foundation (a13n)](https://a13n.dev/integrations/#make), or import this Harness UI MCP server definition:
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-make
+name: Make
+transport:
+  url: https://mcp.make.com
+  oauth:
+    registration: dcr
+```
+
 ### Other agents
 
 **1. Add the MCP server** (scenario and Functions v2 skills). It is a remote Streamable HTTP server; no API key, the agent opens Make's sign-in page on first connect:
